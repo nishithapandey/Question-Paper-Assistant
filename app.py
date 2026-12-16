@@ -252,6 +252,20 @@ def show_chat(local, analysis, subject, revision):
                 st.error(str(error))
 
 
+def generate_general_response(query):
+    """Generate helpful response for general questions"""
+    query_lower = query.lower()
+    
+    if any(word in query_lower for word in ["how", "use", "work"]):
+        return "**How to use:** Select 3 subjects, click 'Analyze documents', then explore sections for overview, syllabus, topic frequency, practice questions, and document chat."
+    elif any(word in query_lower for word in ["study", "prepare", "exam"]):
+        return "**Study tips:** Focus on high-priority topics (≥70% frequency), use practice questions, review low-frequency topics, and use document chat to ask specific questions about your syllabus."
+    elif any(word in query_lower for word in ["frequency", "priority"]):
+        return "**Topic frequency:** High (≥70%), Medium (40-70%), Low (≤40%), Unobserved (0%). Focus on high-priority recurring topics but don't ignore other syllabus content."
+    else:
+        return "**I can help with:** App usage, study tips, understanding topic frequency, generating practice questions, and exam preparation strategies. Ask me a specific question!"
+
+
 def main():
     st.set_page_config(page_title="Syllabus & Question-Paper Assistant", page_icon="📚", layout="wide")
     st.markdown(
@@ -268,6 +282,21 @@ def main():
         <p>Trace recurring exam topics to your syllabus and ask questions backed by your documents.</p></div>""",
         unsafe_allow_html=True,
     )
+    
+    # Add helper chatbox
+    with st.expander("💬 Ask AI Assistant for Help", expanded=False):
+        st.write("Have a question about using this app or study strategies? Ask me!")
+        general_query = st.text_area(
+            "Your question:",
+            placeholder="E.g., How do I use topic frequency? What study techniques work best?",
+            key="general_chat",
+            height=80
+        )
+        if st.button("Get Answer", key="general_ask"):
+            if general_query:
+                response = generate_general_response(general_query)
+                st.info(response)
+    
     with st.sidebar:
         st.header("Study setup")
         selected = st.multiselect(
