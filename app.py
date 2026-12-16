@@ -277,7 +277,7 @@ def main():
         default_docs = 0 if (RESOURCE_DIR / "syllabus.pdf").is_file() else 1
         mode = st.radio("Documents", ["Bundled sample", "Upload my documents"], index=default_docs)
         with st.expander("Local models"):
-            chat = st.text_input("Ollama chat model", os.getenv("OLLAMA_CHAT_MODEL", "qwen2.5:7b"))
+            chat = st.text_input("Ollama chat model", os.getenv("OLLAMA_CHAT_MODEL", "qwen2.5:3b"))
             embedding = st.text_input("Ollama embedding model", os.getenv("OLLAMA_EMBED_MODEL", "nomic-embed-text"))
             port = st.number_input("Ollama loopback port", 1, 65535, 11434)
             language = st.text_input("Tesseract language", os.getenv("TESSERACT_LANGUAGE", "eng"))
